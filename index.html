@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FlexiFunnels 9-5 Exit Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <h1>FlexiFunnels 9-5 Exit Calculator</h1>
+        <div class="header-actions">
+          <div class="toggle-container">
+            <span class="toggle-label">Simple</span>
+            <button id="mode-toggle" class="toggle-btn">
+              <div class="toggle-slider"></div>
+            </button>
+            <span class="toggle-label">Advanced</span>
+          </div>
+          <button id="btn-generate" class="btn btn-primary">Generate Plan</button>
+          <button id="btn-save" class="btn">Save Plan</button>
+          <button id="btn-load" class="btn">Load Plan</button>
+          <button id="btn-print" class="btn btn-accent">Print / PDF</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-grid">
+      <section class="left-panel">
+        <!-- Simple Calculator -->
+        <div id="simple-calculator" class="calculator-mode">
+          <div class="card">
+            <h2>Simple Exit Calculator</h2>
+            <p class="mode-description">4 core elements to calculate your exit timeline</p>
+            
+            <div class="simple-fields">
+              <div class="field-group">
+                <h3>💰 Money Needed</h3>
+                <label>
+                  <span>Monthly Salary Target (₹)</span>
+                  <input id="simple-salary" type="number" inputmode="numeric" min="0" step="1000" placeholder="60000">
+                </label>
+                <label>
+                  <span>Safety Net (months of expenses)</span>
+                  <select id="simple-safety-level">
+                    <option value="conservative">Conservative (8 months)</option>
+                    <option value="moderate" selected>Moderate (6 months)</option>
+                    <option value="aggressive">Aggressive (4 months)</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="field-group">
+                <h3>💵 Money Earned</h3>
+                <label>
+                  <span>Current Monthly Savings (₹)</span>
+                  <input id="simple-savings" type="number" inputmode="numeric" min="0" step="1000" placeholder="15000">
+                </label>
+                <label>
+                  <span>Business Growth Rate (% per month)</span>
+                  <input id="simple-growth" type="number" inputmode="decimal" min="0" max="50" step="1" placeholder="10">
+                </label>
+              </div>
+
+              <div class="field-group">
+                <h3>🚀 Business Potential</h3>
+                <label>
+                  <span>Product Price (₹)</span>
+                  <input id="simple-price" type="number" inputmode="numeric" min="0" step="100" placeholder="9999">
+                </label>
+                <label>
+                  <span>Monthly Sales Target</span>
+                  <input id="simple-sales" type="number" inputmode="numeric" min="1" step="1" placeholder="5">
+                </label>
+              </div>
+
+              <div class="field-group">
+                <h3>⏰ Time Required</h3>
+                <label>
+                  <span>Hours per Week</span>
+                  <input id="simple-hours" type="number" inputmode="numeric" min="1" max="40" step="1" placeholder="12">
+                </label>
+                <label>
+                  <span>Current Runway (months)</span>
+                  <input id="simple-runway" type="number" inputmode="numeric" min="0" step="1" placeholder="4">
+                </label>
+              </div>
+
+              <div class="field-group">
+                <h3>🚦 Safety Level</h3>
+                <div class="traffic-light" id="traffic-light">
+                  <div class="traffic-dot red" data-level="conservative"></div>
+                  <div class="traffic-dot yellow" data-level="moderate"></div>
+                  <div class="traffic-dot green" data-level="aggressive"></div>
+                </div>
+                <p class="safety-explanation" id="safety-explanation">
+                  <strong>Conservative:</strong> 8 months expenses saved<br>
+                  <strong>Moderate:</strong> 6 months expenses saved<br>
+                  <strong>Aggressive:</strong> 4 months expenses saved
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Advanced Calculator -->
+        <div id="advanced-calculator" class="calculator-mode" style="display: none;">
+          <div class="accordion">
+          <details open>
+            <summary>Profile & Salary</summary>
+            <div class="fields-grid">
+              <label>
+                <span>Monthly Salary (₹)</span>
+                <input id="monthlySalary" type="number" inputmode="decimal" min="0" step="1000">
+              </label>
+              <label>
+                <span>Desired Multiplier (1.0–3.0)</span>
+                <input id="desiredMultiplier" type="number" inputmode="decimal" min="1" max="3" step="0.1">
+              </label>
+              <label>
+                <span>Savings Runway (months)</span>
+                <input id="savingsRunwayMonths" type="number" inputmode="numeric" min="0" step="1">
+              </label>
+              <label>
+                <span>Tax Bracket %</span>
+                <input id="taxBracketPct" type="number" inputmode="decimal" min="0" max="50" step="1">
+              </label>
+            </div>
+          </details>
+
+          <details>
+            <summary>Time & Effort</summary>
+            <div class="fields-grid">
+              <label>
+                <span>Hours/Week (1–40)</span>
+                <input id="hoursPerWeek" type="number" inputmode="numeric" min="1" max="40" step="1">
+              </label>
+              <fieldset class="fieldset">
+                <legend>Mode</legend>
+                <label class="radio"><input type="radio" name="mode" value="part_time"> <span>Part-time</span></label>
+                <label class="radio"><input type="radio" name="mode" value="full_time"> <span>Full-time</span></label>
+              </fieldset>
+            </div>
+          </details>
+
+          <details>
+            <summary>Business Model & Pricing</summary>
+            <div class="fields-grid">
+              <label>
+                <span>Model</span>
+                <select id="bizModel">
+                  <option value="course_coaching">Course/Coaching</option>
+                  <option value="service_agency">Service/Agency</option>
+                  <option value="digital_products">Digital Products</option>
+                  <option value="coaching_brand">Coaching Brand</option>
+                  <option value="affiliate_client_funnels">Affiliate/Client Funnels</option>
+                </select>
+              </label>
+              <fieldset class="fieldset">
+                <legend>Pricing Comfort</legend>
+                <label class="radio"><input type="radio" name="pricingComfort" value="low"> <span>Low</span></label>
+                <label class="radio"><input type="radio" name="pricingComfort" value="mid"> <span>Mid</span></label>
+                <label class="radio"><input type="radio" name="pricingComfort" value="high"> <span>High</span></label>
+              </fieldset>
+              <div class="custom-prices">
+                <label>
+                  <span>Custom Low</span>
+                  <input id="customLow" type="number" inputmode="numeric" min="0" step="1" placeholder="999">
+                </label>
+                <label>
+                  <span>Custom Mid</span>
+                  <input id="customMid" type="number" inputmode="numeric" min="0" step="1" placeholder="9999">
+                </label>
+                <label>
+                  <span>Custom High</span>
+                  <input id="customHigh" type="number" inputmode="numeric" min="0" step="1" placeholder="50000">
+                </label>
+              </div>
+            </div>
+          </details>
+
+          <details>
+            <summary>Leads & Budget</summary>
+            <div class="fields-grid">
+              <label>
+                <span>Audience Size (email/WA/social)</span>
+                <input id="audienceSize" type="number" inputmode="numeric" min="0" step="10">
+              </label>
+              <label>
+                <span>Monthly Ad Budget (₹)</span>
+                <input id="monthlyAdBudget" type="number" inputmode="numeric" min="0" step="500">
+              </label>
+              <label class="checkbox">
+                <input id="organicConfidence" type="checkbox"> <span>Organic Confidence</span>
+              </label>
+              <label>
+                <span>Default CPL (₹)</span>
+                <input id="defaultCPL" type="number" inputmode="decimal" min="0" step="1">
+              </label>
+              <label>
+                <span>Opt-in Rate %</span>
+                <input id="optInRatePct" type="number" inputmode="decimal" min="0" max="100" step="1">
+              </label>
+              <label>
+                <span>Fixed Monthly Costs (₹)</span>
+                <input id="fixedMonthlyCosts" type="number" inputmode="numeric" min="0" step="500">
+              </label>
+            </div>
+          </details>
+
+          <details>
+            <summary>Sales Method & Confidence</summary>
+            <div class="fields-grid">
+              <fieldset class="fieldset">
+                <legend>Method</legend>
+                <label class="radio"><input type="radio" name="method" value="no_calls_automated"> <span>Automated (no calls)</span></label>
+                <label class="radio"><input type="radio" name="method" value="webinar"> <span>Webinar</span></label>
+                <label class="radio"><input type="radio" name="method" value="sales_calls"> <span>Sales Calls</span></label>
+                <label class="radio"><input type="radio" name="method" value="hybrid"> <span>Hybrid</span></label>
+              </fieldset>
+
+              <div class="triple">
+                <label>
+                  <span>Lead→Sale CR Low %</span>
+                  <input id="crLow" type="number" inputmode="decimal" min="0" max="100" step="0.1">
+                </label>
+                <label>
+                  <span>Lead→Sale CR Mid %</span>
+                  <input id="crMid" type="number" inputmode="decimal" min="0" max="100" step="0.1">
+                </label>
+                <label>
+                  <span>Lead→Sale CR High %</span>
+                  <input id="crHigh" type="number" inputmode="decimal" min="0" max="100" step="0.1">
+                </label>
+              </div>
+
+              <label>
+                <span>Conversion Confidence</span>
+                <input id="conversionConfidence" type="range" min="0" max="100" step="1">
+              </label>
+            </div>
+          </details>
+          </div>
+        </div>
+      </section>
+
+      <aside class="right-panel">
+        <div class="card snapshot" id="snapshot">
+          <div class="snapshot-header">
+            <h2>Snapshot</h2>
+            <span class="badge" id="badge-program">TFP</span>
+          </div>
+          <div class="snapshot-grid">
+            <div class="stack">
+              <div class="row">
+                <span>Freedom Income</span>
+                <strong id="freedomIncome">—</strong>
+              </div>
+              <div class="row">
+                <span>Gross Needed (tax-adjusted)</span>
+                <strong id="grossNeeded">—</strong>
+              </div>
+              <div class="row">
+                <span>Suggested Price</span>
+                <strong id="suggestedPrice">—</strong>
+              </div>
+              <div class="row">
+                <span>Units Needed</span>
+                <strong id="unitsNeeded">—</strong>
+              </div>
+            </div>
+            
+            <div class="stack">
+              <div class="row">
+                <span>Leads (ads + warm)</span>
+                <strong id="leadsTotal">—</strong>
+              </div>
+              <div class="row">
+                <span>Expected Sales</span>
+                <strong id="expectedSales">—</strong>
+              </div>
+              <div class="row">
+                <span>Expected Revenue</span>
+                <strong id="expectedRevenue">—</strong>
+              </div>
+              <div class="row">
+                <span>Net Profit</span>
+                <strong id="netProfit">—</strong>
+              </div>
+              <div class="row">
+                <span>ROI</span>
+                <strong id="roi">—</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-label">
+              <span>Exit Confidence</span>
+              <strong id="confidenceScore">0</strong>
+            </div>
+            <div class="progress">
+              <div class="progress-bar" id="confidenceBar" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="timeline">
+            <div class="row">
+              <span>Exit Timeline</span>
+              <strong id="exitTimeline">—</strong>
+            </div>
+          </div>
+
+          <div class="recommendation">
+            <span class="mini">Recommendation</span>
+            <div class="row">
+              <span id="programWhy">—</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card plan" id="actionPlan">
+          <div class="plan-header">
+            <h2>Action Plan</h2>
+            <button id="btn-download" class="btn btn-small">Download .json</button>
+          </div>
+          <div class="plan-sections">
+            <div>
+              <h3>7-Day</h3>
+              <ul id="plan7"></ul>
+            </div>
+            <div>
+              <h3>30-Day</h3>
+              <ul id="plan30"></ul>
+            </div>
+            <div>
+              <h3>90-Day</h3>
+              <ul id="plan90"></ul>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <script type="module" src="calcs.js"></script>
+    <script type="module" src="app.js"></script>
+  </body>
+  </html>
+
+
+
