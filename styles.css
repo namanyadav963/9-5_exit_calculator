@@ -124,6 +124,9 @@ input:focus, select:focus{border-color: var(--teal); box-shadow:0 0 0 3px rgba(0
 .field-group label span{display:block; color:var(--muted); font-size:0.9rem; margin-bottom:6px; font-weight:500}
 .field-group input, .field-group select{width:100%; background:#0E1526; color:var(--white); border:1px solid rgba(255,255,255,0.08); border-radius:var(--radius-sm); padding:10px 12px; outline:none; transition:border-color .2s, box-shadow .2s}
 .field-group input:focus, .field-group select:focus{border-color: var(--teal); box-shadow:0 0 0 3px rgba(0,212,255,0.15)}
+label .hint{display:block; color:var(--muted); font-size:0.8rem; margin:4px 0 8px}
+.pill{display:inline-block; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); padding:2px 8px; border-radius:999px; font-size:0.75rem}
+.actions-inline{display:flex; gap:10px; margin-top:14px}
 
 /* Traffic Light System */
 .traffic-light{display:flex; gap:8px; margin-top:16px}
@@ -132,6 +135,10 @@ input:focus, select:focus{border-color: var(--teal); box-shadow:0 0 0 3px rgba(0
 .traffic-dot.yellow{background:#FFC107}
 .traffic-dot.green{background:#00D4FF}
 .traffic-dot.active{box-shadow:0 0 8px currentColor}
+
+/* Results */
+.traffic-row{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:8px}
+.steps{margin:8px 0 0 16px}
 
 /* Print */
 @media print{
